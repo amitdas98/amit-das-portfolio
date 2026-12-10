@@ -28,7 +28,7 @@ export default function Hero({ hero, terminal, personal }: Props) {
         <p className="titleSub">{hero.tagline}</p>
 
         <div className="heroActions">
-          <a className="btnPrimary" href={personal.cvFile} download={personal.cvFileName}>
+          <a className="btnPrimary" href={personal.cvFile} target="_blank" rel="noopener noreferrer">
             ↓ Download CV
           </a>
           <a className="btnSecondary" href="#sec-contact">Get in touch →</a>

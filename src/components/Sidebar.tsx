@@ -36,7 +36,7 @@ export default function Sidebar({ personal }: { personal: CV['personal'] }) {
       <div className="brandLocation">◎&nbsp;&nbsp;{personal.location}</div>
 
       {/* CV Download */}
-      <a className="cvBtn" href={personal.cvFile} download={personal.cvFileName}>
+      <a className="cvBtn" href={personal.cvFile} target="_blank" rel="noopener noreferrer">
         ↓ Download CV
       </a>
 
