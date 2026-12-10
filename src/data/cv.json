@@ -64,6 +64,9 @@
           "endDate": "Present",
           "bullets": [
             "Spearheaded **Nexus**, a Gen AI-powered agentic interface enabling enterprises to build and manage AI agents via natural language, driving a **40%+ increase in platform adoption** across 750+ enterprise AI agents.",
+            "Connected **ClickHouse to Nexus over MCP**, so the 300+ customers active on Nexus can query their analytics data through the agent.",
+            "Built an **MCP server for our OpenSearch logs** with Google Auth and RBAC. Around **115 engineers and L1/L2 support staff** now pull logs straight into their AI agents instead of searching OpenSearch by hand.",
+            "Migrated **400B+ records** of analytics data from **Druid to ClickHouse**, saving around **$6,900 a month**.",
             "Architected the Engage notification engine to handle peak loads of **1.5M messages/min**, redesigning BullMQ queues into a per-channel throttling layer with idempotency and rate-limiting. Zero message loss at scale.",
             "Replaced legacy cron-based archival (JSON dumps to Minio) with a structured cold storage layer using **S3 Tables in Parquet + AWS Athena**, eliminating hot database bloat and cutting annual infrastructure costs by **$93,000**.",
             "Designed real-time analytics pipelines on PostgreSQL with time-based partitioning via `pg_partman`, benchmarked at production scale across **18B+ conversations per quarter**.",
@@ -102,6 +105,20 @@
       "metric": "40%+ adoption increase · 750+ enterprise agents",
       "description": "A Gen AI-powered interface that lets enterprises build, configure, and manage AI agents entirely through natural language — eliminating manual onboarding friction. Nexus abstracts complex agent configuration into a conversational loop, making enterprise AI accessible without engineering expertise. Directly drove platform-wide adoption growth.",
       "tags": ["LangChain", "Node.js", "Gen AI", "TypeScript", "OpenAI"]
+    },
+    {
+      "label": "Gen AI · MCP",
+      "title": "MCP Servers — ClickHouse & OpenSearch",
+      "metric": "115 internal users · 300+ Nexus customers",
+      "description": "Two MCP servers that give AI agents direct access to our data. The first connects ClickHouse to Nexus, so customers can query their analytics through the agent. The second sits on top of OpenSearch, our internal logging service. Developers and L1/L2 teams used to search logs by hand and paste them into their AI agents. Now the agent pulls the logs itself, with Google Auth and RBAC deciding who can see what.",
+      "tags": ["MCP", "ClickHouse", "OpenSearch", "Google Auth", "RBAC"]
+    },
+    {
+      "label": "Data Engineering · Cost Reduction",
+      "title": "Analytics Migration — Druid to ClickHouse",
+      "metric": "400B+ records · $6,900 saved monthly",
+      "description": "Moved our analytical workload from Druid to ClickHouse. The migration covered 400B+ records and cut the analytics bill by around $6,900 a month. ClickHouse is also the store that Nexus now queries over MCP.",
+      "tags": ["ClickHouse", "Druid", "Data Migration"]
     },
     {
       "label": "Distributed Systems · Messaging",
@@ -157,7 +174,8 @@
         { "name": "LangChain",  "primary": true  },
         { "name": "Express.js", "primary": false },
         { "name": "React.js",   "primary": false },
-        { "name": "OpenAI SDK", "primary": false }
+        { "name": "OpenAI SDK", "primary": false },
+        { "name": "MCP",        "primary": false }
       ]
     },
     {
@@ -166,6 +184,7 @@
         { "name": "Kafka",         "primary": true  },
         { "name": "ElasticSearch", "primary": true  },
         { "name": "PostgreSQL",    "primary": true  },
+        { "name": "ClickHouse",    "primary": true  },
         { "name": "MongoDB",       "primary": false },
         { "name": "Redis",         "primary": false },
         { "name": "BullMQ",        "primary": false }
