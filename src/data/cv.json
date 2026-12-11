@@ -12,7 +12,7 @@
     "githubHandle": "amitdas98",
     "linkedin": "https://linkedin.com/in/amit-das-1a2914180",
     "linkedinHandle": "amit-das-1a2914180",
-    "cvFile": "https://drive.google.com/file/d/1t6AXTRQqbhPH3300oU7HbsvOdBWFbvzG/view?usp=sharing",
+    "cvFile": "https://drive.google.com/file/d/1bhfat8JRXNwRCHqUfoqNDpaq5gyHz2Rc/view?usp=sharing",
     "cvFileName": "Amit_Das_CV.pdf"
   },
 
@@ -63,16 +63,18 @@
           "startDate": "Apr 2025",
           "endDate": "Present",
           "bullets": [
-            "Spearheaded **Nexus**, a Gen AI-powered agentic interface enabling enterprises to build and manage AI agents via natural language, driving a **40%+ increase in platform adoption** across 750+ enterprise AI agents.",
-            "Connected **ClickHouse to Nexus over MCP**, so the 300+ customers active on Nexus can query their analytics data through the agent.",
-            "Built an **MCP server for our OpenSearch logs** with Google Auth and RBAC. Around **115 engineers and L1/L2 support staff** now pull logs straight into their AI agents instead of searching OpenSearch by hand.",
-            "Migrated **400B+ records** of analytics data from **Druid to ClickHouse**, saving around **$6,900 a month**.",
-            "Architected the Engage notification engine to handle peak loads of **1.5M messages/min**, redesigning BullMQ queues into a per-channel throttling layer with idempotency and rate-limiting. Zero message loss at scale.",
-            "Replaced legacy cron-based archival (JSON dumps to Minio) with a structured cold storage layer using **S3 Tables in Parquet + AWS Athena**, eliminating hot database bloat and cutting annual infrastructure costs by **$93,000**.",
-            "Designed real-time analytics pipelines on PostgreSQL with time-based partitioning via `pg_partman`, benchmarked at production scale across **18B+ conversations per quarter**.",
-            "Overhauled observability across all modules (Grafana, Prometheus, New Relic), cutting MTTD and MTTR by **90%**, improving platform SLA from 98.1% to **99.5%**.",
-            "Shipped a high-precision metering and rate-limiting system using Openmeter, eliminating **$50K+ in annual revenue leakage** across 900+ enterprise accounts.",
-            "Mentored junior engineers through code reviews and led technical design reviews for cross-module features to align implementation with platform-wide standards."
+            "Led **Nexus**, a Gen AI-powered agentic interface enabling enterprises to build and manage AI agents via natural language, driving a **40%+ increase in platform adoption** across 750+ enterprise AI agents.",
+            "Built the Nexus agent runtime: moved from LangChain to an **in-house agent loop** with open-ended tool calling, running on **GPT-5.6 Luna** after evaluating multiple models.",
+            "Built two **MCP servers**: one connects ClickHouse to Nexus so **300+ customers** can query their analytics through the agent; one serves OpenSearch logs with Google Auth and RBAC to around **115 engineers and support staff**.",
+            "Built the **LLM evaluation** stack: a two-tier LLM-as-judge that halved false hallucination flags, and a benchmark over 1,826 sessions that moved the default model to one at **0.74x to 0.86x** of the cost per session.",
+            "Built per-customer **LLM cost metering** across Azure OpenAI and AWS Bedrock, so every token is priced and billed to the correct customer; metered usage reconciles nightly to provider invoices **within 0.55% on 6.84B tokens**.",
+            "Moved three batch workloads to **Temporal** workflows: LLM conversation analysis (latency from **4 to 12 hours to about 20 seconds**), WhatsApp billing in 9 regions (0 mismatches against Meta on the first live day), and per-bot data retention across 5 data stores.",
+            "Led the migration of **166.7B events** from **Druid to ClickHouse** in **9 production regions in 3 weeks**. A query translation layer kept every caller unchanged (5,549 production queries replayed with 0 unexplained differences); retiring Druid removes about **$6,900 a month**.",
+            "Replaced a cron-based archival pipeline with a cold storage layer on **S3 Tables (Parquet) + AWS Athena**, reducing annual infrastructure costs by **$93,000**.",
+            "Designed the Engage notification engine to handle peak loads of **1.5M messages/min**, redesigning plain BullMQ queues into a per-channel throttling layer with idempotency and rate-limiting to ensure zero message loss at scale.",
+            "Shipped metering and rate-limiting on Openmeter, eliminating **$50K+ in annual revenue leakage** for 900+ enterprise accounts.",
+            "Did forward-deployed work on **customer-specific alerting**: learned each customer's KPIs, then built the alerts on those KPIs with **Grafana** and custom scripts.",
+            "Fixed the security issues from a company-wide **security review** across 5 services, with tests first, and released the fixes to all 9 production regions."
           ]
         },
         {
@@ -83,6 +85,7 @@
             "Owned the **Analyze module** end-to-end, built an LLM-powered conversation analysis pipeline that indexed insights into ElasticSearch and automatically derived knowledge bases to improve downstream AI agent performance.",
             "Built core Engage platform features: an omni-channel marketing workflow builder, a CDP with user segmentation, and an event-driven campaign builder enabling personalized outreach across **10+ communication channels**.",
             "Optimized query performance on ElasticSearch and MongoDB through index planning, query plan analysis, and schema restructuring, reducing p95 latency and ensuring **99.9% uptime** for high-traffic integrations.",
+            "Overhauled system observability and alerting across all modules (Grafana, Prometheus, New Relic), cutting MTTD and MTTR by **90%**, improving platform SLA from 98.1% to **99.5%**.",
             "Led rapid prototyping and end-to-end delivery of Meta platform integrations (WhatsApp, Facebook), taking **WhatsApp Calling and MMLite from concept to production in under 1 week**, directly enabling new enterprise client acquisition."
           ]
         },
@@ -116,8 +119,8 @@
     {
       "label": "Data Engineering · Cost Reduction",
       "title": "Analytics Migration — Druid to ClickHouse",
-      "metric": "400B+ records · $6,900 saved monthly",
-      "description": "Moved our analytical workload from Druid to ClickHouse. The migration covered 400B+ records and cut the analytics bill by around $6,900 a month. ClickHouse is also the store that Nexus now queries over MCP.",
+      "metric": "166.7B events · 9 regions · $6,900 saved monthly",
+      "description": "Led the move of our analytical workload from Druid to ClickHouse: 166.7B events, 9 production regions, 3 weeks. A query translation layer kept every caller unchanged, and 5,549 production queries were replayed with 0 unexplained differences before go-live. Retiring Druid removes about $6,900 a month. ClickHouse is also the store that Nexus now queries over MCP.",
       "tags": ["ClickHouse", "Druid", "Data Migration"]
     },
     {
@@ -175,7 +178,8 @@
         { "name": "Express.js", "primary": false },
         { "name": "React.js",   "primary": false },
         { "name": "OpenAI SDK", "primary": false },
-        { "name": "MCP",        "primary": false }
+        { "name": "MCP",        "primary": false },
+        { "name": "Temporal",   "primary": false }
       ]
     },
     {
