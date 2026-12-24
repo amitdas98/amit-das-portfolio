@@ -1,29 +1,31 @@
-import type { Metadata } from 'next'
-import { Fraunces, JetBrains_Mono, Inter_Tight } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Big_Shoulders_Display, Instrument_Sans, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 
-const fraunces = Fraunces({
+const display = Big_Shoulders_Display({
   subsets: ['latin'],
   weight: 'variable',
-  style: ['normal', 'italic'],
-  variable: '--font-fraunces',
-  display: 'swap',
-  axes: ['opsz'],
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-mono',
+  variable: '--font-disp',
   display: 'swap',
 })
 
-const interTight = Inter_Tight({
+const sans = Instrument_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
   display: 'swap',
 })
+
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-mono',
+  display: 'swap',
+})
+
+export const viewport: Viewport = {
+  themeColor: '#ff3b1d',
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://amit-das.com'),
@@ -43,10 +45,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${jetbrainsMono.variable} ${interTight.variable}`}
-    >
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   )

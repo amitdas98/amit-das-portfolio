@@ -1,54 +1,30 @@
 import type { CV } from '@/types'
-import HeroTerminal from './HeroTerminal'
+import Counter from '@/components/Counter'
+import { SECTIONS } from '@/components/sections'
 
-interface Props {
-  hero: CV['hero']
-  terminal: CV['terminal']
-  personal: CV['personal']
-}
-
-export default function Hero({ hero, terminal, personal }: Props) {
+export default function Hero({ hero, personal }: { hero: CV['hero']; personal: CV['personal'] }) {
   return (
-    <section className="titlePage">
-
-      {/* LEFT */}
-      <div className="heroLeft">
-        <div className="statusBadge">
-          <span className="statusDot" />
-          {hero.statusBadge}
-        </div>
-
-        <div className="titleEyebrow">{hero.eyebrow}</div>
-
-        <h1 className="titleMain">
-          {personal.name.split(' ')[0]}<br />
-          <em>{personal.name.split(' ')[1]}.</em>
+    <section className="hero red" id="top">
+      <div className="heroTop">
+        <h1>
+          <span className="disp">{personal.name}</span>
+          <span>{personal.role}</span>
         </h1>
-
-        <p className="titleSub">{hero.tagline}</p>
-
-        <div className="heroActions">
-          <a className="btnPrimary" href={personal.cvFile} target="_blank" rel="noopener noreferrer">
-            ↓ Download CV
-          </a>
-          <a className="btnSecondary" href="#sec-contact">Get in touch →</a>
-          <a className="btnSecondary" href="#sec-projects">See my work →</a>
-        </div>
-
-        {/* Identity line — replaces the old tacky metric grid */}
-        <p className="heroIdentity">
-          <span className="heroIdentityAccent">◆</span>
-          &nbsp;&nbsp;{personal.currentTitle} at {personal.currentCompany}
-          &nbsp;&nbsp;·&nbsp;&nbsp;{personal.education}
-          &nbsp;&nbsp;·&nbsp;&nbsp;{personal.location}
-        </p>
+        <nav aria-label="Sections">
+          {SECTIONS.filter(section => !section.optional).map(section => (
+            <a key={section.href} href={section.href}>{section.label}</a>
+          ))}
+        </nav>
       </div>
 
-      {/* RIGHT — terminal card */}
-      <div className="heroRight">
-        <HeroTerminal terminal={terminal} />
-      </div>
+      <Counter />
 
+      <p className="tag">{hero.tagline}</p>
+      <div className="cta">
+        <a className="btn fill" href={personal.cvFile} target="_blank" rel="noopener">Download CV</a>
+        <a className="btn" href="#sec-contact">Get in touch</a>
+      </div>
+      <p className="status">{hero.statusBadge}</p>
     </section>
   )
 }

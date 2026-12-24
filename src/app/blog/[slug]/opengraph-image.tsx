@@ -25,9 +25,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#f4efe6',
+          background: '#ff3b1d',
           padding: '64px 80px',
-          borderTop: '14px solid #00838a',
+          borderTop: '14px solid #000000',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
@@ -36,15 +36,15 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               display: 'flex',
               fontSize: 22,
               letterSpacing: 4,
-              color: '#005a60',
-              background: '#d8ebec',
+              color: '#ffffff',
+              background: '#000000',
               padding: '8px 18px',
-              borderRadius: 4,
+              borderRadius: 0,
             }}
           >
             WRITING
           </div>
-          <div style={{ display: 'flex', fontSize: 24, color: '#6b6658' }}>
+          <div style={{ display: 'flex', fontSize: 24, color: '#000000' }}>
             {post?.readTime ?? ''}
           </div>
         </div>
@@ -55,20 +55,20 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               display: 'flex',
               fontSize: title.length > 55 ? 60 : 72,
               fontWeight: 700,
-              color: '#1a1814',
+              color: '#000000',
               lineHeight: 1.15,
             }}
           >
             {title}
           </div>
           {deck && (
-            <div style={{ display: 'flex', fontSize: 30, color: '#3d3a32', marginTop: 22 }}>
+            <div style={{ display: 'flex', fontSize: 30, color: '#000000', marginTop: 22 }}>
               {deck.length > 110 ? `${deck.slice(0, 110)}…` : deck}
             </div>
           )}
         </div>
 
-        <div style={{ display: 'flex', fontSize: 26, letterSpacing: 5, color: '#00838a' }}>
+        <div style={{ display: 'flex', fontSize: 26, letterSpacing: 5, color: '#000000' }}>
           AMIT-DAS.COM
         </div>
       </div>
