@@ -15,9 +15,15 @@ export interface PostMeta {
   dateLabel: string
 }
 
+export interface TocItem {
+  id: string
+  text: string
+}
+
 export interface Post extends PostMeta {
   deck: string | null
   html: string
+  toc: TocItem[]
   hasDiagram: boolean
   raw: string
 }
@@ -31,6 +37,16 @@ md.renderer.rules.fence = (tokens, idx) => {
   if (lang === 'mermaid') return `<pre class="mermaid">${body}</pre>\n`
   const label = lang ? `<span class="codeLang">${md.utils.escapeHtml(lang)}</span>` : ''
   return `<div class="codeBlock">${label}<pre><code>${body}</code></pre></div>\n`
+}
+
+function plainText(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&')
 }
 
 function readTimeOf(body: string): string {
@@ -85,7 +101,16 @@ function parse(fileName: string): Post {
   }
 
   const body = lines.slice(cursor).join('\n')
-  const html = md.render(body)
+  const toc: TocItem[] = []
+  const html = md
+    .render(body)
+    .replace(/<h2>(.*?)<\/h2>/g, (_match, inner: string) => {
+      const id = `s${toc.length + 1}`
+      toc.push({ id, text: plainText(inner) })
+      return `<h2 id="${id}">${inner}</h2>`
+    })
+    .replace(/<table>/g, '<div class="tableWrap"><table>')
+    .replace(/<\/table>/g, '</table></div>')
 
   return {
     slug,
@@ -97,6 +122,7 @@ function parse(fileName: string): Post {
     readTime: readTimeOf(content),
     deck,
     html,
+    toc,
     hasDiagram: html.includes('class="mermaid"'),
     raw: content.trim(),
   }
