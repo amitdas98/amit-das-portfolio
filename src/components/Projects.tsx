@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CV } from '@/types'
 
-const GAP = 20
+const GAP = 16
 
 function stepOf(track: HTMLElement): number {
   const card = track.querySelector<HTMLElement>('.pj')
